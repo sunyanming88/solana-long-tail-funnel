@@ -1,0 +1,802 @@
+{
+  "generated_at": "2026-12-09T09:38:55.188Z",
+  "source": "CoinGecko API v3 (Analyst plan, pro key) — /onchain new_pools & trending_pools (Solana), /coins/categories, /coins/markets, /coins/solana/market_chart",
+  "data_notes": "Analyst key: new_pools pages 1–4 per round (20 pools each), trending pools, /global and market data all via the pro endpoint. Fresh pools were sampled in rounds ~20 min apart, so ages are minutes-to-hours. 'Change since launch' = price_change_percentage.h24 for a minutes-old pool.",
+  "fresh": {
+    "pools_tracked": 192,
+    "median_age_min": 2,
+    "median_change_since_launch_pct": -0.574,
+    "median_reserve_usd": 1341.8363,
+    "median_fdv_usd": 1900.1469375000001,
+    "alive_pct": 60.9,
+    "dead_pct": 8.9,
+    "down50_pct": 30.2,
+    "down90_pct": 9.4,
+    "zero_volume_pct": 0,
+    "under_1k_liquidity_pct": 38.5,
+    "age_buckets": [
+      {
+        "label": "0–15 min",
+        "count": 192,
+        "alive_pct": 60.9,
+        "median_change_pct": -0.574,
+        "median_reserve_usd": 1341.8363
+      },
+      {
+        "label": "15–60 min",
+        "count": 0,
+        "alive_pct": null,
+        "median_change_pct": null,
+        "median_reserve_usd": null
+      },
+      {
+        "label": "1–6 h",
+        "count": 0,
+        "alive_pct": null,
+        "median_change_pct": null,
+        "median_reserve_usd": null
+      },
+      {
+        "label": "6 h+",
+        "count": 0,
+        "alive_pct": null,
+        "median_change_pct": null,
+        "median_reserve_usd": null
+      }
+    ],
+    "dex": [
+      {
+        "dex": "pump-fun",
+        "count": 171,
+        "share_pct": 89.1,
+        "alive_pct": 59.6,
+        "median_reserve_usd": 1338.83465,
+        "median_change_pct": -7.753,
+        "median_fdv_usd": 1761.734596
+      },
+      {
+        "dex": "pumpswap",
+        "count": 7,
+        "share_pct": 3.6,
+        "alive_pct": 85.7,
+        "median_reserve_usd": 15723.3465514418,
+        "median_change_pct": 2.06,
+        "median_fdv_usd": 12776.17649
+      },
+      {
+        "dex": "meteora-dbc",
+        "count": 7,
+        "share_pct": 3.6,
+        "alive_pct": 71.4,
+        "median_reserve_usd": 17020.3624,
+        "median_change_pct": 150.194,
+        "median_fdv_usd": 21742.48515
+      },
+      {
+        "dex": "meteora-damm-v2",
+        "count": 3,
+        "share_pct": 1.6,
+        "alive_pct": 33.3,
+        "median_reserve_usd": 1.0173,
+        "median_change_pct": -11.412,
+        "median_fdv_usd": 16032.93407
+      },
+      {
+        "dex": "raydium-launchlab",
+        "count": 2,
+        "share_pct": 1,
+        "alive_pct": 50,
+        "median_reserve_usd": 1489.0130000000001,
+        "median_change_pct": -5.8855,
+        "median_fdv_usd": 1492.6498302999998
+      },
+      {
+        "dex": "fluxbeam",
+        "count": 1,
+        "share_pct": 0.5,
+        "alive_pct": 100,
+        "median_reserve_usd": 75994.5966492112,
+        "median_change_pct": 0,
+        "median_fdv_usd": 75389.1266121454
+      },
+      {
+        "dex": "bags-fm",
+        "count": 1,
+        "share_pct": 0.5,
+        "alive_pct": 100,
+        "median_reserve_usd": 78368.529,
+        "median_change_pct": 3,
+        "median_fdv_usd": 79225.28985
+      }
+    ]
+  },
+  "trending": {
+    "pools_tracked": 21,
+    "median_fdv_usd": 485141.272111147,
+    "median_reserve_usd": 78752.9015,
+    "median_volume_h24_usd": 539809.534842946,
+    "median_change_h24_pct": 5.39
+  },
+  "solana_categories": [
+    {
+      "id": "solana-meme-coins",
+      "name": "Solana Meme",
+      "market_cap_usd": 1664178070.3090544,
+      "change_24h_pct": 0.41812113972849124,
+      "volume_24h_usd": 277783042.7270932,
+      "top_3": [
+        "TRUMP",
+        "PENGU",
+        "BONK"
+      ]
+    },
+    {
+      "id": "pump-fun",
+      "name": "Pump.fun Ecosystem",
+      "market_cap_usd": 687649262.3998914,
+      "change_24h_pct": 1.350954236659435,
+      "volume_24h_usd": 104874368.46382219,
+      "top_3": [
+        "FARTCOIN",
+        "BAN",
+        "JELLYJELLY"
+      ]
+    },
+    {
+      "id": "token-2022",
+      "name": "Solana Token-2022",
+      "market_cap_usd": 35894875.716713406,
+      "change_24h_pct": 3.476394800695325,
+      "volume_24h_usd": 284005.0445529814,
+      "top_3": [
+        "TINA",
+        "$CWIF",
+        "ANTHROPIC"
+      ]
+    },
+    {
+      "id": "pump-fund-portfolio",
+      "name": "Pump Fund Portfolio",
+      "market_cap_usd": 16957124.21340095,
+      "change_24h_pct": 3.383745163047916,
+      "volume_24h_usd": 543086.1920661947,
+      "top_3": [
+        "PUMPCADE",
+        "CLAW",
+        "ZAUTH"
+      ]
+    },
+    {
+      "id": "sun-pump-ecosystem",
+      "name": "Sun Pump Ecosystem",
+      "market_cap_usd": 1462060.0022818856,
+      "change_24h_pct": 105.72142310266209,
+      "volume_24h_usd": 33376.488206715534,
+      "top_3": []
+    },
+    {
+      "id": "pump-fun-creator",
+      "name": "Pump.fun Creator",
+      "market_cap_usd": 651704.6084214478,
+      "change_24h_pct": 31.097434356144603,
+      "volume_24h_usd": 4111.091085958751,
+      "top_3": []
+    },
+    {
+      "id": "pump-science-ecosystem",
+      "name": "Pump Science Ecosystem",
+      "market_cap_usd": 202694.8861348127,
+      "change_24h_pct": 1.2187269486976402,
+      "volume_24h_usd": 43.20426593660863,
+      "top_3": []
+    }
+  ],
+  "narratives": [
+    {
+      "id": "artificial-intelligence",
+      "name": "Artificial Intelligence (AI)",
+      "market_cap_usd": 15163701226.618404,
+      "change_24h_pct": -2.520847707421523,
+      "volume_24h_usd": 1456656133.9314241
+    },
+    {
+      "id": "depin",
+      "name": "DePIN",
+      "market_cap_usd": 6355293525.791307,
+      "change_24h_pct": -1.2540550252392684,
+      "volume_24h_usd": 335872855.0641269
+    },
+    {
+      "id": "real-world-assets-rwa",
+      "name": "Real World Assets (RWA)",
+      "market_cap_usd": 68965066147.0246,
+      "change_24h_pct": 73.54182799459899,
+      "volume_24h_usd": 2213263688.092353
+    },
+    {
+      "id": "decentralized-finance-defi",
+      "name": "Decentralized Finance (DeFi)",
+      "market_cap_usd": 48022081496.075165,
+      "change_24h_pct": -0.000662916592297282,
+      "volume_24h_usd": 3819370136.680499
+    },
+    {
+      "id": "gaming",
+      "name": "Gaming (GameFi)",
+      "market_cap_usd": 2478257077.8179703,
+      "change_24h_pct": 0.5897234040933041,
+      "volume_24h_usd": 324588936.92768747
+    },
+    {
+      "id": "meme-token",
+      "name": "Meme",
+      "market_cap_usd": 17713731551.688614,
+      "change_24h_pct": -1.0738037583667623,
+      "volume_24h_usd": 1190945190.4740086
+    }
+  ],
+  "category_markets": {
+    "pump-fun": {
+      "count": 10,
+      "median_change_7d_pct": -11.28545,
+      "median_change_24h_pct": -2.89948,
+      "top": [
+        {
+          "symbol": "fartcoin",
+          "change_7d_pct": -30.9805
+        },
+        {
+          "symbol": "ban",
+          "change_7d_pct": -3.6825
+        },
+        {
+          "symbol": "jellyjelly",
+          "change_7d_pct": 4.6442
+        },
+        {
+          "symbol": "arc",
+          "change_7d_pct": 8.8934
+        },
+        {
+          "symbol": "moodeng",
+          "change_7d_pct": -10.2202
+        }
+      ]
+    },
+    "pump-fund-portfolio": {
+      "count": 5,
+      "median_change_7d_pct": -33.9603,
+      "median_change_24h_pct": 0.36019,
+      "top": [
+        {
+          "symbol": "pumpcade",
+          "change_7d_pct": -15.9212
+        },
+        {
+          "symbol": "claw",
+          "change_7d_pct": -34.4367
+        },
+        {
+          "symbol": "zauth",
+          "change_7d_pct": -33.9603
+        },
+        {
+          "symbol": "opal",
+          "change_7d_pct": -48.2977
+        },
+        {
+          "symbol": "bloxx",
+          "change_7d_pct": -15.9097
+        }
+      ]
+    },
+    "solana-meme-coins": {
+      "count": 10,
+      "median_change_7d_pct": -12.4933,
+      "median_change_24h_pct": -1.7480350000000002,
+      "top": [
+        {
+          "symbol": "trump",
+          "change_7d_pct": -9.4812
+        },
+        {
+          "symbol": "pengu",
+          "change_7d_pct": -24.1161
+        },
+        {
+          "symbol": "bonk",
+          "change_7d_pct": -12.3859
+        },
+        {
+          "symbol": "wif",
+          "change_7d_pct": -14.7888
+        },
+        {
+          "symbol": "useless",
+          "change_7d_pct": -4.4789
+        }
+      ]
+    },
+    "token-2022": {
+      "count": 10,
+      "median_change_7d_pct": -1.04675,
+      "median_change_24h_pct": 0.215435,
+      "top": [
+        {
+          "symbol": "tina",
+          "change_7d_pct": 1.385
+        },
+        {
+          "symbol": "$cwif",
+          "change_7d_pct": -14.002
+        },
+        {
+          "symbol": "anthropic",
+          "change_7d_pct": 1.2524
+        },
+        {
+          "symbol": "dinar",
+          "change_7d_pct": -11.2065
+        },
+        {
+          "symbol": "anduril",
+          "change_7d_pct": -0.4089
+        }
+      ]
+    }
+  },
+  "universe": {
+    "coins_tracked": 93,
+    "total_mcap_usd": 81039021161,
+    "top10_share_pct": 70.6,
+    "median_change_7d_pct": -7.1162,
+    "median_change_24h_pct": 0.00017,
+    "pct_up_7d": 35.5,
+    "pct_down20_7d": 11.8,
+    "winners_7d": [
+      {
+        "symbol": "strk",
+        "name": "Starknet",
+        "change_7d_pct": 64.5657,
+        "change_24h_pct": -21.06906,
+        "market_cap_usd": 346533539
+      },
+      {
+        "symbol": "bc",
+        "name": "BCGame Coin",
+        "change_7d_pct": 11.2504,
+        "change_24h_pct": -0.42497,
+        "market_cap_usd": 94774273
+      },
+      {
+        "symbol": "wylds",
+        "name": "Hastra Wrapped YLDS",
+        "change_7d_pct": 10.9724,
+        "change_24h_pct": null,
+        "market_cap_usd": 227058003
+      },
+      {
+        "symbol": "xaut0",
+        "name": "Tether Gold Tokens",
+        "change_7d_pct": 4.2085,
+        "change_24h_pct": 0.09045,
+        "market_cap_usd": 107672888
+      },
+      {
+        "symbol": "paxg",
+        "name": "PAX Gold",
+        "change_7d_pct": 4.0542,
+        "change_24h_pct": 0.05728,
+        "market_cap_usd": 1659492610
+      }
+    ],
+    "losers_7d": [
+      {
+        "symbol": "wlfi",
+        "name": "World Liberty Financial",
+        "change_7d_pct": -48.2727,
+        "change_24h_pct": -0.15984,
+        "market_cap_usd": 196757278
+      },
+      {
+        "symbol": "jto",
+        "name": "Jito",
+        "change_7d_pct": -32.7236,
+        "change_24h_pct": -3.5701,
+        "market_cap_usd": 85378956
+      },
+      {
+        "symbol": "fluid",
+        "name": "Fluid",
+        "change_7d_pct": -29.4317,
+        "change_24h_pct": -0.26561,
+        "market_cap_usd": 90022246
+      },
+      {
+        "symbol": "virtual",
+        "name": "Virtuals Protocol",
+        "change_7d_pct": -26.1819,
+        "change_24h_pct": -2.85897,
+        "market_cap_usd": 172537874
+      },
+      {
+        "symbol": "grass",
+        "name": "Grass",
+        "change_7d_pct": -24.8302,
+        "change_24h_pct": -3.91675,
+        "market_cap_usd": 203255899
+      }
+    ]
+  },
+  "sol": {
+    "change_30d_pct": -30.362175672552095,
+    "drawdown_from_30d_peak_pct": -31.15599159916967,
+    "price_now_usd": 60.48154374390752,
+    "chart": [
+      {
+        "t": 1794214800000,
+        "v": 86.85157000240828
+      },
+      {
+        "t": 1794243600000,
+        "v": 86.97688614380466
+      },
+      {
+        "t": 1794272400000,
+        "v": 86.42289600389796
+      },
+      {
+        "t": 1794301200000,
+        "v": 85.80141917851556
+      },
+      {
+        "t": 1794330000000,
+        "v": 81.887647065329
+      },
+      {
+        "t": 1794358800000,
+        "v": 83.06298224031235
+      },
+      {
+        "t": 1794387600000,
+        "v": 82.88926784301893
+      },
+      {
+        "t": 1794416400000,
+        "v": 84.82035854816385
+      },
+      {
+        "t": 1794445200000,
+        "v": 83.53094162377522
+      },
+      {
+        "t": 1794474000000,
+        "v": 82.89495531048038
+      },
+      {
+        "t": 1794502800000,
+        "v": 81.34700682993035
+      },
+      {
+        "t": 1794531600000,
+        "v": 81.511648510944
+      },
+      {
+        "t": 1794560400000,
+        "v": 79.71324472533782
+      },
+      {
+        "t": 1794589200000,
+        "v": 79.53995865696386
+      },
+      {
+        "t": 1794618000000,
+        "v": 77.65839548633747
+      },
+      {
+        "t": 1794646800000,
+        "v": 75.18862833006662
+      },
+      {
+        "t": 1794675600000,
+        "v": 72.36095473039751
+      },
+      {
+        "t": 1794704400000,
+        "v": 69.41441074537279
+      },
+      {
+        "t": 1794733200000,
+        "v": 70.951573555033
+      },
+      {
+        "t": 1794762000000,
+        "v": 71.4015842121887
+      },
+      {
+        "t": 1794790800000,
+        "v": 71.92297507482735
+      },
+      {
+        "t": 1794819600000,
+        "v": 70.80925043390708
+      },
+      {
+        "t": 1794848400000,
+        "v": 71.34656831004301
+      },
+      {
+        "t": 1794877200000,
+        "v": 71.45607404191809
+      },
+      {
+        "t": 1794906000000,
+        "v": 72.38018595356361
+      },
+      {
+        "t": 1794934800000,
+        "v": 72.00042831481805
+      },
+      {
+        "t": 1794963600000,
+        "v": 74.90167506341447
+      },
+      {
+        "t": 1794992400000,
+        "v": 74.70357041413953
+      },
+      {
+        "t": 1795021200000,
+        "v": 72.69161263222506
+      },
+      {
+        "t": 1795050000000,
+        "v": 73.63911538422163
+      },
+      {
+        "t": 1795078800000,
+        "v": 74.51000864981248
+      },
+      {
+        "t": 1795107600000,
+        "v": 73.20758734072955
+      },
+      {
+        "t": 1795136400000,
+        "v": 72.91661407311048
+      },
+      {
+        "t": 1795165200000,
+        "v": 72.4729911224485
+      },
+      {
+        "t": 1795194000000,
+        "v": 69.3861986711445
+      },
+      {
+        "t": 1795222800000,
+        "v": 68.8485670459347
+      },
+      {
+        "t": 1795251600000,
+        "v": 67.20436813174976
+      },
+      {
+        "t": 1795280400000,
+        "v": 70.56991834134156
+      },
+      {
+        "t": 1795309200000,
+        "v": 70.21261003022451
+      },
+      {
+        "t": 1795338000000,
+        "v": 69.78691256920146
+      },
+      {
+        "t": 1795366800000,
+        "v": 70.5880974709152
+      },
+      {
+        "t": 1795395600000,
+        "v": 70.65988922914877
+      },
+      {
+        "t": 1795424400000,
+        "v": 72.36460327592253
+      },
+      {
+        "t": 1795453200000,
+        "v": 74.50261649860325
+      },
+      {
+        "t": 1795482000000,
+        "v": 72.10957430352383
+      },
+      {
+        "t": 1795510800000,
+        "v": 71.10734842331809
+      },
+      {
+        "t": 1795539600000,
+        "v": 69.01768778618597
+      },
+      {
+        "t": 1795568400000,
+        "v": 69.58402035083499
+      },
+      {
+        "t": 1795597200000,
+        "v": 68.03816096940804
+      },
+      {
+        "t": 1795626000000,
+        "v": 67.7591674390288
+      },
+      {
+        "t": 1795654800000,
+        "v": 70.77056622132443
+      },
+      {
+        "t": 1795683600000,
+        "v": 71.04125638465679
+      },
+      {
+        "t": 1795712400000,
+        "v": 70.92154826285164
+      },
+      {
+        "t": 1795741200000,
+        "v": 71.17312622767635
+      },
+      {
+        "t": 1795770000000,
+        "v": 73.29449429152818
+      },
+      {
+        "t": 1795798800000,
+        "v": 72.0522616613005
+      },
+      {
+        "t": 1795827600000,
+        "v": 71.6654482512494
+      },
+      {
+        "t": 1795856400000,
+        "v": 70.95651798982736
+      },
+      {
+        "t": 1795885200000,
+        "v": 70.67506676288488
+      },
+      {
+        "t": 1795914000000,
+        "v": 70.21524403067703
+      },
+      {
+        "t": 1795942800000,
+        "v": 69.7355484973826
+      },
+      {
+        "t": 1795971600000,
+        "v": 72.16288099996187
+      },
+      {
+        "t": 1796000400000,
+        "v": 71.39671450413134
+      },
+      {
+        "t": 1796029200000,
+        "v": 71.54747717892886
+      },
+      {
+        "t": 1796058000000,
+        "v": 70.85580471849059
+      },
+      {
+        "t": 1796086800000,
+        "v": 72.15788653796868
+      },
+      {
+        "t": 1796115600000,
+        "v": 73.22058286670342
+      },
+      {
+        "t": 1796144400000,
+        "v": 73.23365393492601
+      },
+      {
+        "t": 1796173200000,
+        "v": 72.53041280305384
+      },
+      {
+        "t": 1796202000000,
+        "v": 72.82721813161278
+      },
+      {
+        "t": 1796230800000,
+        "v": 72.42456676419174
+      },
+      {
+        "t": 1796259600000,
+        "v": 70.87590455555878
+      },
+      {
+        "t": 1796288400000,
+        "v": 66.88271430986723
+      },
+      {
+        "t": 1796317200000,
+        "v": 68.4456809633042
+      },
+      {
+        "t": 1796346000000,
+        "v": 69.14204753222998
+      },
+      {
+        "t": 1796374800000,
+        "v": 66.91458297973504
+      },
+      {
+        "t": 1796403600000,
+        "v": 64.28059016261132
+      },
+      {
+        "t": 1796432400000,
+        "v": 56.19202730982551
+      },
+      {
+        "t": 1796461200000,
+        "v": 57.58838540573659
+      },
+      {
+        "t": 1796490000000,
+        "v": 55.666056018232176
+      },
+      {
+        "t": 1796518800000,
+        "v": 57.30450742739486
+      },
+      {
+        "t": 1796547600000,
+        "v": 58.90937084909611
+      },
+      {
+        "t": 1796576400000,
+        "v": 62.381790995511835
+      },
+      {
+        "t": 1796605200000,
+        "v": 60.75968962593558
+      },
+      {
+        "t": 1796634000000,
+        "v": 62.63960808702796
+      },
+      {
+        "t": 1796662800000,
+        "v": 59.989418790114
+      },
+      {
+        "t": 1796691600000,
+        "v": 58.98321637614972
+      },
+      {
+        "t": 1796720400000,
+        "v": 59.8994865592732
+      },
+      {
+        "t": 1796749200000,
+        "v": 58.87578113385675
+      },
+      {
+        "t": 1796778000000,
+        "v": 59.81017272995574
+      },
+      {
+        "t": 1796807750000,
+        "v": 60.48154374390752
+      }
+    ]
+  }
+}

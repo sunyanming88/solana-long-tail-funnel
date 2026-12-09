@@ -1,0 +1,87 @@
+# Solana Long Tail: The Launch Funnel
+
+A research report and live dashboard on the brutal economics of launching a token on Solana — built for the **CoinGecko × Superteam Long Tail hackathon, Analytics, Data & Media track** (1–15 Dec 2026).
+
+**The question:** every minute, new tokens launch on Solana. How many of them survive the hour — and which Solana narratives are actually holding up while the market sells off?
+
+**The answer (from live CoinGecko data):** see [Results snapshot](#results-snapshot) below, or open `index.html`.
+
+## What it is
+
+A static, self-contained report page (`index.html`, no build step, no server) backed by a frozen dataset captured live from the CoinGecko API (`data/dataset.json`):
+
+1. **The fresh-launch funnel** — the newest Solana pools, sampled live: survival by age and by venue (pump.fun, PumpSwap, Meteora), with "alive" defined as ≥ $1,000 liquidity and traders in the last 24h.
+2. **Survivors and the graveyard** — the fresh launches still trading vs. the ones already down most.
+3. **What is actually trading** — CoinGecko's trending Solana pools: what "making it" looks like.
+4. **Narrative rotation** — Solana categories by market cap, 7-day momentum inside Solana categories, and the top-100 Solana coins (ex-stablecoins): winners, losers, concentration.
+5. **SOL itself, 30 days** — price context for everything above.
+
+## Results snapshot
+
+<!--RESULTS: filled by scripts/build.mjs from data/summary.json-->
+
+- **192 fresh Solana launches tracked** (captured 2026-12-09). Median age 2 minute(s); median liquidity $1.3K; median fully-diluted value $1.9K.
+- **38.5% already below $1,000 liquidity** within minutes of launch; **30.2% down 50%+**, **9.4% down 90%+**; only **60.9%** still hold real liquidity with traders.
+- **pump.fun is the launch factory**: 89.1% of new pools are born there.
+- **Trending pools are a different species**: median FDV $485.1K vs $1.9K for fresh launches.
+- **Solana market is weak**: median top-100 Solana coin -7.1% over 7 days; only 35.5% up on the week. SOL -30.4% over 30 days.
+
+Full numbers: `data/summary.json`. Captured live from the CoinGecko API (public tier, no key).
+
+## How CoinGecko API is used
+
+CoinGecko data is the core of the product, not decoration:
+
+- **Onchain pools** (`/onchain/networks/solana/new_pools`, `trending_pools`) — pool creation time, DEX/venue, FDV, reserve (liquidity), 24h volume, transactions and price change. This is the entire funnel analysis.
+- **Categories** (`/coins/categories`) — market cap, 24h change and volume for every Solana narrative category.
+- **Coin markets** (`/coins/markets`) — top Solana-ecosystem coins with 24h and 7d changes, for the rotation and winners/losers tables.
+- **Market chart** (`/coins/solana/market_chart`) — SOL's 30-day price history.
+
+All figures are computed from the frozen dataset by `scripts/summarize.mjs`; nothing on the page is hand-written. Data is attributed wherever it is shown ("Data: CoinGecko API"), per the CoinGecko attribution guide.
+
+## How Solana is used
+
+The whole study is Solana onchain data: pools on Solana DEXs (pump.fun, PumpSwap, Meteora DBC/DAMM v2), Solana ecosystem coins and categories, and SOL market data. No wallet connection is needed to read the report.
+
+## Setup
+
+No build step, no dependencies to run the report:
+
+```bash
+# just open it
+open index.html
+# or serve it
+python3 -m http.server 8000
+```
+
+To refresh the dataset (re-fetch live from CoinGecko, re-compute, rebuild):
+
+```bash
+node scripts/fetch.mjs      # ~25 min: 2 sampling rounds, respects the free-tier limits
+node scripts/summarize.mjs  # data/dataset.json + data/summary.json
+node scripts/build.mjs      # index.html (self-contained, data embedded)
+```
+
+Screenshots (1440×900):
+
+```bash
+~/turnstile-route/venv/bin/python scripts/shots.py
+```
+
+### API key (optional)
+
+The public API needs no key. The fetch is deliberately gentle (a handful of calls, 8s apart) because the free tier is tight: `new_pools` pages 1–2 only, no single-pool or OHLCV endpoints. To unlock deeper pages, single-pool history and OHLCV (e.g. true 7- and 30-day survival cohorts), claim the complimentary Analyst key via the hackathon access form — **https://tally.so/r/4arjxO, by 12 Dec 2026 23:59 UTC** — and put it in a `.env` file (see `.env.example`); `scripts/fetch.mjs` reads `COINGECKO_API_KEY`. Never commit a real key.
+
+## Method and limits
+
+- "Alive" = reserve ≥ $1,000 and traders in the last 24h. "Dead" = reserve < $100, or down 99%+ with zero volume. "Change since launch" is the pool's 24h price change; for a minutes-old pool that is the move since creation.
+- Free-tier limit: only the 40 newest pools per fetch are visible, so this is a snapshot of the very fresh end of the market, not a 7- or 30-day cohort study. Fresh pools were sampled in 2 rounds ~20 minutes apart.
+- Full method note is in section 06 of the report.
+
+## Files
+
+- `index.html` — the report (self-contained; generated by `scripts/build.mjs`)
+- `data/dataset.json`, `data/summary.json` — frozen dataset + computed summary
+- `data/raw/` — raw CoinGecko responses, one file per call
+- `scripts/fetch.mjs`, `scripts/summarize.mjs`, `scripts/build.mjs`, `scripts/shots.py`
+- `screenshots/` — 3 screenshots at 1440×900

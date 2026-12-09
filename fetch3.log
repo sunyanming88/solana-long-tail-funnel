@@ -1,0 +1,5 @@
+  new_pools p1: 20
+  new_pools p2: 20
+  /onchain/networks/solana/trending_pools -> HTTP 401 (try 1)
+  trending: 20
+round 3 done

@@ -1,0 +1,42 @@
+
+=== round 1/2 (2026-12-09T07:36:55.326Z) ===
+  new_pools p1: 20
+  /onchain/networks/solana/new_pools?page=2 -> HTTP 401 (no retry)
+  new_pools p2: null
+  saved raw/fresh-round-1.json
+  trending_pools: 20
+  saved raw/trending-round-1.json
+  categories: 784
+  saved raw/categories.json
+  markets solana-ecosystem: 100
+  saved raw/markets-solana-ecosystem.json
+  SOL market_chart 30d: 721 points
+  saved raw/sol-chart-30d.json
+  global: ok
+  saved raw/global.json
+  solana categories found: [
+  'solana-meme-coins',
+  'pump-fun',
+  'token-2022',
+  'pump-fund-portfolio'
+]
+  markets solana-meme-coins: 10
+  saved raw/markets-cat-solana-meme-coins.json
+  markets pump-fun: 10
+  saved raw/markets-cat-pump-fun.json
+  markets token-2022: 10
+  saved raw/markets-cat-token-2022.json
+  markets pump-fund-portfolio: 5
+  saved raw/markets-cat-pump-fund-portfolio.json
+  waiting 20 min for round 2...
+
+=== round 2/2 (2026-12-09T07:58:31.050Z) ===
+  new_pools p1: 20
+  /onchain/networks/solana/new_pools?page=2 -> HTTP 401 (no retry)
+  new_pools p2: null
+  saved raw/fresh-round-2.json
+  /onchain/networks/solana/trending_pools -> HTTP 401 (no retry)
+  trending_pools: null
+  saved raw/trending-round-2.json
+
+Fetch complete. Raw files in data/raw/. Run: node scripts/summarize.mjs
